@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Fazle Rabby — Full-Stack Engineer · Laravel &amp; Document AI</title>
+<meta name="description" content="Muhammad Fazle Rabby is a full-stack PHP/Laravel developer in Dhaka building banking and ERP systems, financial reporting, and AI document intelligence — OCR, face verification, and vision-language models.">
+<meta name="author" content="Muhammad Fazle Rabby">
+<meta name="theme-color" content="#07080a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammad Fazle Rabby — Full-Stack Engineer">
+<meta property="og:description" content="Banking and ERP systems, financial reporting, and AI that turns messy documents into clean data.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.replace('no-js', 'js');
+  try {
+    var t = localStorage.getItem('fazle-theme');
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammad Fazle Rabby",
+  "jobTitle": "Full-Stack PHP/Laravel Developer",
+  "email": "mailto:devfazle@gmail.com",
+  "telephone": "+8801521330864",
+  "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+  "sameAs": ["https://github.com/devfazle", "https://www.linkedin.com/in/devfazle/"],
+  "alumniOf": [
+    { "@type": "EducationalOrganization", "name": "IsDB-BISEW IT Scholarship Programme" },
+    { "@type": "CollegeOrUniversity", "name": "Tejgaon College, National University" }
+  ],
+  "knowsAbout": ["PHP", "Laravel", "CodeIgniter", "Oracle Database", "MySQL", "OCR", "Computer Vision", "Document AI"]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas id="field" class="field" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="scan-layer" id="scan-layer" aria-hidden="true"></div>
+<div class="scan-hud" id="scan-hud" aria-hidden="true">
+  <span class="scan-hud-light"></span> DETECTION LAYER <b id="scan-count">00</b>
+</div>
+
+<header class="nav" id="site-nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#top" aria-label="Fazle — back to top">
+      <span class="logo-mark" aria-hidden="true">MF</span>
+      <span class="logo-word">devfazle<span>.dev</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>
+      </button>
+
+      <button class="scan-toggle" id="scan-toggle" type="button" aria-pressed="false" aria-label="Toggle scan mode" title="Annotate this page like a vision dataset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
+        <span class="scan-label-text">Scan mode</span>
+      </button>
+
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="#work"><span>01</span>Work</a>
+    <a href="#experience"><span>02</span>Experience</a>
+    <a href="#stack"><span>03</span>Stack</a>
+    <a href="#about"><span>04</span>About</a>
+    <a href="#contact"><span>05</span>Contact</a>
+  </nav>
+  <div class="mobile-foot">
+    <p class="kicker">Say hello</p>
+    <a class="mobile-mail" href="mailto:devfazle@gmail.com">devfazle@gmail.com</a>
+    <div class="mobile-socials">
+      <a href="https://github.com/devfazle" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/devfazle/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="tel:+8801521330864">+880 1521 330864</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow anim" style="--d:.05s">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Muhammad Fazle Rabby — Full-Stack Engineer
+        </p>
+
+        <h1 class="hero-title" data-scan="headline.master">
+          <span class="line"><span class="line-in" style="--d:.12s">I build software</span></span>
+          <span class="line"><span class="line-in" style="--d:.22s"><em class="serif">that reads</em></span></span>
+          <span class="line"><span class="line-in" style="--d:.32s"><em class="serif accent">between the lines.</em></span></span>
+        </h1>
+
+        <p class="hero-lede anim" style="--d:.42s" data-scan="summary.paragraph">
+          Full-stack engineer in Dhaka building banking and ERP systems — and the AI that
+          pulls <strong>clean, structured data</strong> out of messy documents.
+        </p>
+
+        <div class="hero-cta anim" style="--d:.52s">
+          <a class="btn btn-solid" href="#work" data-magnet>
+            Explore selected work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+          </a>
+          <button class="btn btn-ghost" type="button" data-copy="devfazle@gmail.com" data-magnet>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
+            Copy email
+          </button>
+        </div>
+
+        <ul class="hero-meta anim" style="--d:.62s">
+          <li><span>Base</span>Dhaka, BD</li>
+          <li><span>Experience</span>1.5+ years</li>
+          <li><span>Batch rank</span>1st</li>
+        </ul>
+      </div>
+
+      <div class="hero-aside anim" style="--d:.4s" data-scan="panel.extract_log">
+        <div class="terminal" data-tilt>
+          <div class="terminal-head">
+            <div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p>extract.log</p>
+            <span class="terminal-live"><i aria-hidden="true"></i>LIVE</span>
+          </div>
+          <div class="terminal-body" id="terminal-body">
+            <pre class="t-fallback">$ fazle extract ./cv --format json
+✓ source parsed      fazle-rabby.cv
+✓ fields located     7 / 7
+✓ confidence        high
+
+{
+  "name": "Muhammad Fazle Rabby",
+  "role": "Full-Stack PHP / Laravel Developer",
+  "base": "Dhaka, Bangladesh",
+  "focus": ["document AI", "banking systems"],
+  "batch_rank": 1,
+  "experience": "1.5+ years",
+  "status": "verified"
+}</pre>
+          </div>
+          <div class="terminal-foot">
+            <span>JSON VALID ✓</span>
+            <span>schema: profile.v1</span>
+            <span>vision: qwen 2.5 vl</span>
+          </div>
+        </div>
+        <p class="terminal-caption">
+          <span>SOURCE — fazle-rabby.cv</span>
+          <span>7 FIELDS EXTRACTED</span>
+        </p>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#work" aria-label="Scroll to selected work">
+      <span aria-hidden="true"></span>SCROLL
+    </a>
+  </section>
+
+  <!-- ============ METRICS ============ -->
+  <div class="metrics" data-scan="region.metrics">
+    <div class="container metrics-grid">
+      <div class="metric">
+        <p class="metric-num"><span data-count="1.5" data-decimals="1">0</span><span class="metric-suffix">+</span></p>
+        <p class="metric-label">Years building<br>software</p>
+      </div>
+      <div class="metric">
+        <p class="metric-num"><span data-count="4" data-pad="2">0</span></p>
+        <p class="metric-label">Products &amp; projects<br>at MicroMac</p>
+      </div>
+      <div class="metric">
+        <p class="metric-num"><span data-count="1" data-pad="2">0</span></p>
+        <p class="metric-label">Batch rank at<br>IsDB-BISEW</p>
+      </div>
+      <div class="metric">
+        <p class="metric-num"><span data-count="3" data-pad="2">0</span></p>
+        <p class="metric-label">Database engines<br>in production</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Laravel</span><i>✦</i><span>CodeIgniter</span><i>✦</i><span>PHP</span><i>✦</i><span>Oracle</span><i>✦</i><span>MySQL</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Python</span><i>✦</i><span>Qwen 2.5 VL</span><i>✦</i><span>YOLOv8</span><i>✦</i><span>Amazon Rekognition</span><i>✦</i><span>Docker</span><i>✦</i><span>Vue</span><i>✦</i><span>jQuery</span><i>✦</i>
+      </div>
+      <div class="marquee-group">
+        <span>Laravel</span><i>✦</i><span>CodeIgniter</span><i>✦</i><span>PHP</span><i>✦</i><span>Oracle</span><i>✦</i><span>MySQL</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Python</span><i>✦</i><span>Qwen 2.5 VL</span><i>✦</i><span>YOLOv8</span><i>✦</i><span>Amazon Rekognition</span><i>✦</i><span>Docker</span><i>✦</i><span>Vue</span><i>✦</i><span>jQuery</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ WORK ============ -->
+  <section class="section" id="work">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="kicker">01 / Selected work</p>
+        <h2 class="h2">Built to be <em class="serif">trusted.</em></h2>
+        <p class="section-note">Four systems across biometrics, banking, ERP and document AI — software where a wrong digit actually matters.</p>
+      </header>
+
+      <div class="work-grid">
+        <!-- 01 Precise Face -->
+        <article class="work-card work-card--wide" data-reveal data-tilt data-scan="card.precise_face">
+          <div class="work-glow" aria-hidden="true"></div>
+          <div class="work-info">
+            <div class="work-top">
+              <span class="work-index">01</span>
+              <span class="work-kind">Product · Biometrics</span>
+            </div>
+            <h3 class="work-title">Precise Face</h3>
+            <p class="work-desc">An AI platform that reads documents, verifies the person submitting them, and flags fraud before it clears.</p>
+            <ul class="work-points">
+              <li>Built AI OCR with photo and signature extraction inside the document pipeline.</li>
+              <li>Added face recognition for biometric verification and fraud prevention.</li>
+              <li>Shipped features end-to-end in Laravel, jQuery and MySQL.</li>
+            </ul>
+            <ul class="chips" aria-label="Technologies">
+              <li>Laravel</li><li>MySQL</li><li>Qwen 2.5 VL</li><li>Amazon Rekognition</li><li>Bootstrap</li>
+            </ul>
+          </div>
+
+          <div class="motif motif-face" aria-hidden="true">
+            <div class="motif-bar"><span>BIOMETRIC / LIVE</span><span>CAM 01</span></div>
+            <div class="face-stage">
+              <span class="face-bracket tl"></span>
+              <span class="face-bracket tr"></span>
+              <span class="face-bracket bl"></span>
+              <span class="face-bracket br"></span>
+              <svg class="face-svg" viewBox="0 0 320 250" fill="none">
+                <g class="face-mesh">
+                  <ellipse cx="160" cy="124" rx="64" ry="86" stroke-dasharray="2 6"/>
+                  <path d="M96 124c0 50 28 86 64 86s64-36 64-86"/>
+                  <path d="M128 62 160 46l32 16M108 100l20-38M212 100l-20-38M112 138l24-30M208 138l-24-30"/>
+                  <path d="M136 102h28M156 102h28M136 102l14 4M184 102l-14 4"/>
+                  <path d="M160 106v34l-7 12h14l-7-12"/>
+                  <path d="M136 166q24 14 48 0"/>
+                  <path d="M118 148l12 30 30 26 30-26 12-30"/>
+                  <path d="M160 46v-14M112 138l-14 8M208 138l14 8M136 166l-18 16M184 166l18 16"/>
+                </g>
+                <g class="face-dots">
+                  <circle cx="160" cy="46" r="2.4"/><circle cx="128" cy="62" r="2"/><circle cx="192" cy="62" r="2"/>
+                  <circle cx="108" cy="100" r="2"/><circle cx="212" cy="100" r="2"/>
+                  <circle cx="140" cy="104" r="2.4"/><circle cx="180" cy="104" r="2.4"/>
+                  <circle cx="160" cy="118" r="2.4"/><circle cx="153" cy="152" r="2"/><circle cx="167" cy="152" r="2"/>
+                  <circle cx="112" cy="138" r="2"/><circle cx="208" cy="138" r="2"/>
+                  <circle cx="136" cy="166" r="2"/><circle cx="184" cy="166" r="2"/>
+                  <circle cx="118" cy="182" r="2"/><circle cx="202" cy="182" r="2"/>
+                  <circle cx="160" cy="210" r="2.4"/>
+                </g>
+                <path class="face-cross" d="M160 18v14M160 216v14M60 124h14M246 124h14"/>
+                <rect class="face-target" x="132" y="96" width="56" height="18" rx="4"/>
+              </svg>
+              <span class="face-scan"></span>
+              <span class="face-readout">subject.01</span>
+            </div>
+            <div class="motif-chips">
+              <span>document.read</span><span>face.match</span><span>signature.extract</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 AI OCR -->
+        <article class="work-card work-card--half" data-reveal data-tilt data-scan="card.ai_ocr">
+          <div class="work-glow" aria-hidden="true"></div>
+          <div class="work-info">
+            <div class="work-top">
+              <span class="work-index">02</span>
+              <span class="work-kind">R&amp;D · Vision</span>
+            </div>
+            <h3 class="work-title">AI OCR &amp; R&amp;D</h3>
+            <p class="work-desc">A handwritten-form reader: scan the paper, get typed JSON back.</p>
+            <ul class="work-points">
+              <li>Fine-tuned Qwen 2.5 VL on custom datasets to extract structured JSON from handwritten forms.</li>
+              <li>Built internal tooling for dataset creation and annotation.</li>
+              <li>Served the pipeline with FastAPI, vLLM and Docker; used YOLOv8 for detection.</li>
+            </ul>
+            <ul class="chips" aria-label="Technologies">
+              <li>Python</li><li>FastAPI</li><li>vLLM</li><li>Qwen 2.5 VL</li><li>YOLOv8</li><li>Docker</li>
+            </ul>
+          </div>
+
+          <div class="motif motif-ocr" aria-hidden="true">
+            <div class="motif-bar"><span>HANDWRITTEN → JSON</span><span>CONF 0.99</span></div>
+            <div class="ocr-stage">
+              <div class="ocr-doc">
+                <div class="ocr-doc-title"></div>
+                <div class="ocr-rule w80"></div>
+                <div class="ocr-rule w62"></div>
+                <div class="ocr-rule w72"></div>
+                <span class="ocr-box b1"><i>name</i></span>
+                <span class="ocr-box b2"><i>date</i></span>
+                <span class="ocr-box b3"><i>signature</i></span>
+              </div>
+              <div class="ocr-json">
+                <p><span>{</span></p>
+                <p>&nbsp;&nbsp;<b>"name"</b>: <em>"Fazle"</em>,</p>
+                <p>&nbsp;&nbsp;<b>"date"</b>: <em>"11/12"</em>,</p>
+                <p>&nbsp;&nbsp;<b>"sig"</b>: <em>true</em></p>
+                <p><span>}</span></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 GO GREEN -->
+        <article class="work-card work-card--half" data-reveal data-tilt data-scan="card.go_green">
+          <div class="work-glow" aria-hidden="true"></div>
+          <div class="work-info">
+            <div class="work-top">
+              <span class="work-index">03</span>
+              <span class="work-kind">Banking · Enterprise</span>
+            </div>
+            <h3 class="work-title">GO GREEN</h3>
+            <p class="work-desc">Bill payable and vendor management, wired straight into core banking.</p>
+            <ul class="work-points">
+              <li>Built VAT and TAX challan generation across multiple modules.</li>
+              <li>Enhanced existing modules and hunted down security vulnerabilities.</li>
+              <li>Delivered Excel, Word and PDF reporting for finance teams.</li>
+            </ul>
+            <ul class="chips" aria-label="Technologies">
+              <li>CodeIgniter</li><li>Oracle</li><li>jQWidgets</li><li>PhpSpreadsheet</li><li>TCPDF</li><li>Dompdf</li>
+            </ul>
+          </div>
+
+          <div class="motif motif-ledger" aria-hidden="true">
+            <div class="motif-bar"><span>PAYABLES / CBS LINK</span><span>GL 2041</span></div>
+            <div class="ledger">
+              <div class="ledger-row ledger-head"><span>VENDOR</span><span>AMOUNT</span><span>VAT</span></div>
+              <div class="ledger-row"><span>Rahman Traders</span><b>৳ 84,200.00</b><i>15%</i></div>
+              <div class="ledger-row"><span>Delta Supply Co.</span><b>৳ 132,750.50</b><i>15%</i></div>
+              <div class="ledger-row"><span>Meghna Printers</span><b>৳ 27,300.00</b><i>15%</i></div>
+              <div class="ledger-row is-total"><span>TOTAL PAYABLE</span><b>৳ 244,250.50</b><i>✓</i></div>
+            </div>
+            <span class="ledger-stamp">VAT<br>TAX</span>
+            <div class="motif-chips"><span>challan.pdf</span><span>report.xlsx</span><span>audit.ready</span></div>
+          </div>
+        </article>
+
+        <!-- 04 MicroMac ERP -->
+        <article class="work-card work-card--wide work-card--reverse" data-reveal data-tilt data-scan="card.micromac_erp">
+          <div class="work-glow" aria-hidden="true"></div>
+          <div class="work-info">
+            <div class="work-top">
+              <span class="work-index">04</span>
+              <span class="work-kind">Internal · ERP</span>
+            </div>
+            <h3 class="work-title">MicroMac ERP</h3>
+            <p class="work-desc">The internal ERP a software company runs on — from lunch bills to tax certificates.</p>
+            <ul class="work-points">
+              <li>Built lunch and lunch-vendor management, plus automated lunch billing.</li>
+              <li>Generated salary, salary-income and tax certificates with print-ready reports.</li>
+              <li>Kept the whole suite consistent on CodeIgniter, Oracle and jQWidgets.</li>
+            </ul>
+            <ul class="chips" aria-label="Technologies">
+              <li>CodeIgniter</li><li>Oracle</li><li>jQWidgets</li><li>PHPWord</li><li>PhpSpreadsheet</li>
+            </ul>
+          </div>
+
+          <div class="motif motif-modules" aria-hidden="true">
+            <div class="motif-bar"><span>MICROMAC / INTRANET</span><span>HR + FINANCE</span></div>
+            <div class="module-grid">
+              <div class="module"><span>01</span>Lunch</div>
+              <div class="module"><span>02</span>Vendors</div>
+              <div class="module"><span>03</span>Billing</div>
+              <div class="module is-active"><span>04</span>Salary cert.</div>
+              <div class="module"><span>05</span>Income cert.</div>
+              <div class="module"><span>06</span>Tax cert.</div>
+            </div>
+            <div class="module-flow">
+              <span>request</span><i>→</i><span>approve</span><i>→</i><span>generate</span><i>→</i><span class="is-lit">print</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="earlier" data-reveal>
+        <p class="earlier-label">Before that</p>
+        <div class="earlier-body">
+          <h3>Logic ERP — garment-industry ERP</h3>
+          <p>Junior Software Engineer at Logic Software, Dhaka · Aug – Dec 2024. Built an automated email reporting system, fixed bugs, tuned performance, and added new report and business pages.</p>
+        </div>
+        <ul class="chips chips-sm" aria-label="Technologies">
+          <li>PHP</li><li>Oracle</li><li>jQuery</li><li>JavaScript</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section" id="experience">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="kicker">02 / Experience</p>
+        <h2 class="h2">A dense <em class="serif">build log.</em></h2>
+        <p class="section-note">Two companies, four flagship products, one scholarship — and a lot of production code in between.</p>
+      </header>
+
+      <div class="timeline">
+        <article class="xp" data-reveal>
+          <div class="xp-when">
+            <p>Jan 2025 — Jan 2026</p>
+            <span>Dhaka, BD</span>
+          </div>
+          <div class="xp-main">
+            <p class="xp-role">Assistant Programmer</p>
+            <h3 class="xp-company">MicroMac Techno Valley Ltd.</h3>
+            <p class="xp-text">Full-stack across three production products and an applied OCR research track: a biometric document platform, a bank-connected billing system, and an internal ERP. Owned features from database schema to the printed report.</p>
+            <div class="xp-foot">
+              <ul class="chips chips-sm" aria-label="Technologies">
+                <li>Laravel</li><li>CodeIgniter</li><li>Oracle</li><li>Qwen 2.5 VL</li>
+              </ul>
+              <a class="text-link" href="#work">See the case files <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="xp" data-reveal>
+          <div class="xp-when">
+            <p>Aug 2024 — Dec 2024</p>
+            <span>Dhaka, BD</span>
+          </div>
+          <div class="xp-main">
+            <p class="xp-role">Junior Software Engineer</p>
+            <h3 class="xp-company">Logic Software</h3>
+            <p class="xp-text">Worked on a garment-industry ERP: automated email reporting, bug fixes, performance cleanup, and new report and business pages.</p>
+            <div class="xp-foot">
+              <ul class="chips chips-sm" aria-label="Technologies">
+                <li>PHP</li><li>Oracle</li><li>jQuery</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="xp xp--training" data-reveal>
+          <div class="xp-when">
+            <p>2023 — 2024</p>
+            <span>Dhaka, BD</span>
+          </div>
+          <div class="xp-main">
+            <p class="xp-role">Web Application Development with PHP &amp; Frameworks</p>
+            <h3 class="xp-company">IsDB-BISEW · IT Scholarship Programme</h3>
+            <p class="xp-text">A year of intensive PHP and framework training. Finished at <strong>87.06%</strong> — ranked <strong>first in the batch</strong>.</p>
+            <div class="xp-foot">
+              <ul class="chips chips-sm" aria-label="Topics">
+                <li>PHP</li><li>Laravel</li><li>MySQL</li><li>JavaScript</li>
+              </ul>
+              <a class="text-link" href="#about">Education details <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section class="section" id="stack">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="kicker">03 / Toolkit</p>
+        <h2 class="h2">Chosen on <em class="serif">purpose.</em></h2>
+        <p class="section-note">A working stack, not a wishlist. Every tool here has shipped something real.</p>
+      </header>
+
+      <div class="stack-grid">
+        <aside class="stack-core" data-reveal>
+          <p class="stack-kicker"><span class="pulse-dot" aria-hidden="true"></span>Daily drivers</p>
+          <div class="stack-words">
+            <span>PHP</span><span>Laravel</span><span>Oracle</span><span>MySQL</span>
+          </div>
+          <p class="stack-blurb">Server-rendered apps, financial reports and document pipelines — built to survive audits and Monday mornings.</p>
+          <div class="stack-proof">
+            <div><strong>1st</strong><span>in batch</span></div>
+            <div><strong>1.5+</strong><span>years building</span></div>
+            <div><strong>4</strong><span>major builds</span></div>
+          </div>
+        </aside>
+
+        <div class="stack-matrix" data-reveal>
+          <div class="stack-row">
+            <span class="stack-num">01</span>
+            <h3>Languages</h3>
+            <p>PHP · Python · JavaScript (ES6+) · SQL · HTML5 · CSS3</p>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">02</span>
+            <h3>Backend &amp; APIs</h3>
+            <p>Laravel · CodeIgniter 3 · FastAPI · REST API development</p>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">03</span>
+            <h3>Frontend</h3>
+            <p>React · Vue · jQuery · jQWidgets · Bootstrap</p>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">04</span>
+            <h3>Databases</h3>
+            <p>MySQL · Oracle · MS SQL Server · SQLite · Redis</p>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">05</span>
+            <h3>Documents &amp; reporting</h3>
+            <p>PhpSpreadsheet · PHPWord · TCPDF · Dompdf</p>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">06</span>
+            <h3>AI &amp; vision</h3>
+            <p>Qwen 2.5 VL · YOLOv8 · vLLM · Amazon Rekognition · Jupyter</p>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">07</span>
+            <h3>Tools &amp; DevOps</h3>
+            <p>Git · GitHub · GitLab · TortoiseSVN · Docker</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline" data-reveal>
+        <div class="pipeline-head">
+          <p class="kicker">The pattern behind the work</p>
+          <p>Document → data → something a human can trust.</p>
+        </div>
+        <ol class="pipeline-steps">
+          <li><span>01</span><strong>Scan</strong><small>Paper, photos, handwritten forms</small></li>
+          <li><span>02</span><strong>Parse</strong><small>OCR + fine-tuned vision models</small></li>
+          <li><span>03</span><strong>Verify</strong><small>Faces, signatures, business rules</small></li>
+          <li><span>04</span><strong>Report</strong><small>PDF, Word, Excel — audit-ready</small></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="kicker">04 / About</p>
+        <h2 class="h2">Literature grad. <em class="serif">Systems engineer.</em></h2>
+        <p class="section-note">The short version: I care about what the user reads, and what the database records.</p>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-copy" data-reveal>
+          <p class="about-lede">I started with English literature, then spent a year learning PHP properly at IsDB-BISEW — finishing at 87.06% and first in my batch. Since then I've shipped banking, billing and ERP software at Logic Software and MicroMac Techno Valley.</p>
+          <p>My work sits where documents meet databases: VAT challans, salary certificates, handwritten forms, faces. I make the paper side faster with Laravel and CodeIgniter, and the messy side legible with OCR and vision models.</p>
+          <p>I like systems that are explicit — good names, clean JSON, audit trails, and reports that balance. The English degrees aren't a detour; they're why the documents, labels and error messages read like they were written by a person.</p>
+
+          <ol class="principles">
+            <li>
+              <span>01</span>
+              <div><strong>Readable beats clever.</strong><p>In names, schemas, JSON and error messages.</p></div>
+            </li>
+            <li>
+              <span>02</span>
+              <div><strong>Verify what matters.</strong><p>Financial digits deserve a second check — so do faces.</p></div>
+            </li>
+            <li>
+              <span>03</span>
+              <div><strong>Ship the whole loop.</strong><p>From dataset annotation to the printed report.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="about-side" data-reveal data-scan="identity.card">
+          <div class="id-card" data-tilt>
+            <div class="id-shine" aria-hidden="true"></div>
+            <div class="id-top">
+              <span>Identity / 001</span>
+              <span class="id-valid"><i aria-hidden="true"></i>Valid</span>
+            </div>
+            <div class="id-main">
+              <div class="id-monogram" aria-hidden="true">MF</div>
+              <div class="id-names">
+                <p class="id-name">Muhammad<br>Fazle Rabby</p>
+                <p class="id-role">Full-Stack Engineer</p>
+              </div>
+              <div class="id-chip" aria-hidden="true"></div>
+            </div>
+            <div class="id-fields">
+              <div><span>Base</span><strong>Dhaka, BD</strong></div>
+              <div><span>Focus</span><strong>Docs → Data</strong></div>
+              <div><span>Rank</span><strong>01 / batch</strong></div>
+            </div>
+            <div class="id-barcode" aria-hidden="true"></div>
+            <div class="id-foot">
+              <span>devfazle.dev</span>
+              <span>DOC-MF-2026</span>
+            </div>
+          </div>
+          <p class="id-caption">No photo required. The work is the likeness.</p>
+        </div>
+      </div>
+
+      <div class="education">
+        <div class="edu-head" data-reveal>
+          <p class="kicker">The paper trail</p>
+          <h3 class="h3">Proof of <em class="serif">work.</em></h3>
+        </div>
+
+        <div class="edu-grid">
+          <article class="edu-feature" data-reveal>
+            <p class="edu-eyebrow">IT Scholarship · 2023 — 2024</p>
+            <h3>Web Application Development with PHP &amp; Frameworks</h3>
+            <p class="edu-org">IsDB-BISEW · Dhaka</p>
+            <div class="edu-rank">
+              <span class="rank-num">#1</span>
+              <div>
+                <strong>Ranked first in the batch</strong>
+                <span>87.06% final result</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="edu-list" data-reveal>
+            <div class="edu-row">
+              <span class="edu-year">2022 — 2023</span>
+              <div><h3>Master of Arts, English</h3><p>Tejgaon College · National University, Dhaka</p></div>
+              <span class="edu-score">CGPA 2.97</span>
+            </div>
+            <div class="edu-row">
+              <span class="edu-year">2016 — 2022</span>
+              <div><h3>Bachelor of Arts, English</h3><p>Tejgaon College · National University, Dhaka</p></div>
+              <span class="edu-score">CGPA 2.68</span>
+            </div>
+            <div class="edu-row">
+              <span class="edu-year">2014 — 2015</span>
+              <div><h3>Higher Secondary Certificate, Science</h3><p>Khilgaon Model College, Dhaka</p></div>
+              <span class="edu-score">GPA 4.50</span>
+            </div>
+            <div class="edu-row">
+              <span class="edu-year">2011 — 2013</span>
+              <div><h3>Secondary School Certificate, Science</h3><p>Motijheel Model High School, Dhaka</p></div>
+              <span class="edu-score">GPA 5.00</span>
+            </div>
+            <div class="edu-row edu-row--course">
+              <span class="edu-year">Course</span>
+              <div><h3>Office Applications for Smart Office</h3><p>Institute of Information Technology (IIT), University of Dhaka</p></div>
+              <span class="edu-score">Certificate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section--contact" id="contact">
+    <div class="container">
+      <div class="contact-panel" data-reveal>
+        <div class="contact-glow" aria-hidden="true"></div>
+        <p class="kicker">05 / Contact</p>
+        <h2 class="contact-title">Paperwork is a <em class="serif">solvable problem.</em></h2>
+        <p class="contact-lede">If you're building in banking, ERP or document AI — or just want a second pair of eyes on a stubborn problem — my inbox is open.</p>
+
+        <a class="contact-email" href="mailto:devfazle@gmail.com" data-scan="cta.contact">
+          <span>devfazle@gmail.com</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <div class="contact-actions">
+          <button class="btn btn-solid" type="button" data-copy="devfazle@gmail.com" data-magnet>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
+            Copy email
+          </button>
+          <a class="btn btn-ghost" href="tel:+8801521330864">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h3l1.5 4.5-2 1.5a14 14 0 0 0 7.5 7.5l1.5-2L21 16v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>
+            +880 1521 330864
+          </a>
+        </div>
+
+        <div class="contact-bottom">
+          <div class="signal-card">
+            <div class="signal-head"><span>Local signal</span><span class="signal-dot" aria-hidden="true"></span></div>
+            <p class="signal-time"><time id="clock">--:--:--</time><span>Dhaka · UTC+6</span></p>
+            <div class="signal-rows">
+              <div><span>Coordinates</span><b>23.8103° N, 90.4125° E</b></div>
+              <div><span>Status</span><b>Open to good problems</b></div>
+              <div><span>Fastest route</span><b>Email</b></div>
+            </div>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://github.com/devfazle" target="_blank" rel="noopener"><span>GitHub</span><b>@devfazle ↗</b></a>
+            <a href="https://www.linkedin.com/in/devfazle/" target="_blank" rel="noopener"><span>LinkedIn</span><b>/in/devfazle ↗</b></a>
+            <a href="mailto:devfazle@gmail.com"><span>Email</span><b>devfazle@gmail.com</b></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a class="logo" href="#top" aria-label="Fazle — back to top">
+        <span class="logo-mark" aria-hidden="true">MF</span>
+        <span class="logo-word">devfazle<span>.dev</span></span>
+      </a>
+      <p>Systems that read.<br>Software that ships.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:devfazle@gmail.com">devfazle@gmail.com</a>
+      <a href="tel:+8801521330864">+880 1521 330864</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year">2026</span> Muhammad Fazle Rabby · Dhaka, Bangladesh</p>
+    <p>Hand-built with HTML, CSS &amp; vanilla JS · <a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
