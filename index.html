@@ -69,6 +69,7 @@
       <a href="#experience">Experience</a>
       <a href="#stack">Stack</a>
       <a href="#about">About</a>
+      <a href="#play">Play</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -96,7 +97,8 @@
     <a href="#experience"><span>02</span>Experience</a>
     <a href="#stack"><span>03</span>Stack</a>
     <a href="#about"><span>04</span>About</a>
-    <a href="#contact"><span>05</span>Contact</a>
+    <a href="#play"><span>05</span>Play</a>
+    <a href="#contact"><span>06</span>Contact</a>
   </nav>
   <div class="mobile-foot">
     <p class="kicker">Say hello</p>
@@ -676,12 +678,93 @@
     </div>
   </section>
 
+  <!-- ============ BREAK ROOM ============ -->
+  <section class="section section--play" id="play">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="kicker">05 / Break room</p>
+        <h2 class="h2">Find the field that <em class="serif">lies.</em></h2>
+        <p class="section-note">A 40-second audit drill. Three fields per document, one corrupted value — spot it before the clock does.</p>
+      </header>
+
+      <div class="auditor" id="auditor" data-reveal data-scan="panel.auditor">
+        <div class="auditor-glow" aria-hidden="true"></div>
+
+        <div class="auditor-top">
+          <div class="auditor-brand">
+            <span class="auditor-dot" aria-hidden="true"></span>
+            <span class="auditor-name">the.auditor</span>
+            <span class="auditor-ver">v1.0</span>
+          </div>
+          <div class="auditor-stats">
+            <div><span>Score</span><strong id="auditor-score">0000</strong></div>
+            <div><span>Mult</span><strong id="auditor-combo">×1</strong></div>
+            <div><span>Best</span><strong id="auditor-best">0000</strong></div>
+          </div>
+        </div>
+
+        <div class="auditor-timer">
+          <div class="auditor-timer-row">
+            <span>Time remaining</span>
+            <span><b id="auditor-time">40.0</b><i>s</i></span>
+          </div>
+          <div class="auditor-track" aria-hidden="true"><i id="auditor-bar"></i></div>
+        </div>
+
+        <div class="auditor-stage" id="auditor-stage">
+          <div class="auditor-doc" id="auditor-doc">
+            <div class="auditor-doc-head">
+              <span id="auditor-kind">LEDGER · BDT</span>
+              <span id="auditor-rule">CHECK: SUBTOTAL + VAT = TOTAL</span>
+            </div>
+            <div class="auditor-rows" id="auditor-rows" role="group" aria-label="Document fields" tabindex="-1"></div>
+            <div class="auditor-msg">
+              <p id="auditor-status" role="status" aria-live="polite">Press start to begin the audit.</p>
+              <span class="auditor-delta" id="auditor-delta" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="auditor-overlay" id="auditor-overlay">
+            <div class="auditor-card">
+              <p class="auditor-eyebrow" id="auditor-eyebrow">Audit drill · 01</p>
+              <h3 class="auditor-title" id="auditor-title">The auditor.</h3>
+              <p class="auditor-copy" id="auditor-copy">Three fields. One has been tampered with. Read the check rule, then click the value that breaks it.</p>
+
+              <ul class="auditor-rules" id="auditor-rules">
+                <li><span>01</span>The rule is printed above the fields — use it.</li>
+                <li><span>02</span>Correct picks add 1.5 seconds and build your multiplier.</li>
+                <li><span>03</span>Wrong picks cost 5 seconds. The clock starts at 40.</li>
+              </ul>
+
+              <ul class="auditor-results" id="auditor-results" hidden>
+                <li><span>Final score</span><strong id="auditor-final">0000</strong></li>
+                <li><span>Anomalies caught</span><strong id="auditor-caught">0 / 0</strong></li>
+                <li><span>Personal best</span><strong id="auditor-final-best">0000</strong></li>
+              </ul>
+
+              <button class="btn btn-solid auditor-start" id="auditor-start" type="button">
+                <span id="auditor-start-label">Start audit</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+              </button>
+              <p class="auditor-fine">3 fields · 40 seconds · best saved on this device</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="auditor-foot">
+          <span>Click the bad field · keys <kbd>1</kbd>–<kbd>3</kbd></span>
+          <span class="auditor-foot-right"><i aria-hidden="true"></i><span id="auditor-round">Round 00</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CONTACT ============ -->
   <section class="section section--contact" id="contact">
     <div class="container">
       <div class="contact-panel" data-reveal>
         <div class="contact-glow" aria-hidden="true"></div>
-        <p class="kicker">05 / Contact</p>
+        <p class="kicker">06 / Contact</p>
         <h2 class="contact-title">Paperwork is a <em class="serif">solvable problem.</em></h2>
         <p class="contact-lede">If you're building in banking, ERP or document AI — or just want a second pair of eyes on a stubborn problem — my inbox is open.</p>
 
@@ -737,6 +820,7 @@
       <a href="#experience">Experience</a>
       <a href="#stack">Stack</a>
       <a href="#about">About</a>
+      <a href="#play">Play</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="footer-contact">
@@ -752,5 +836,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>
+<script src="game.js"></script>
 </body>
 </html>

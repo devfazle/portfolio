@@ -28,6 +28,7 @@ Deploy the folder as-is to GitHub Pages, Netlify, Cloudflare Pages, or any stati
 | `index.html` | All content and page structure |
 | `styles.css` | Design system, layout, animation, responsive and print styles |
 | `script.js` | Canvas ambience, typed terminal, reveals, tilt, scan mode, clock |
+| `game.js` | the.auditor — the 40-second anomaly-hunting mini-game |
 | `serve.mjs` | Tiny zero-dependency local preview server |
 | `favicon.svg` | Monogram favicon |
 
@@ -40,6 +41,9 @@ Deploy the folder as-is to GitHub Pages, Netlify, Cloudflare Pages, or any stati
 - **The terminal** types out a JSON profile extracted from the CV. It starts when it
   scrolls into view.
 - **Hover the cards** — pointer-tracked glow, a little perspective tilt, magnetic buttons.
+- **Play "the.auditor"** — a 40-second drill in the break-room section. Each mini
+  document has three fields and one corrupted value; spot it to score, buy time and build
+  a multiplier. Keyboard `1`–`3` works too, and your best score is stored locally.
 - **Live Dhaka clock** in the contact panel.
 - Reduced-motion preferences are respected throughout.
 
@@ -58,5 +62,6 @@ Deploy the folder as-is to GitHub Pages, Netlify, Cloudflare Pages, or any stati
 ## Notes
 
 The content is based on the supplied CV. The scan-mode confidence values and terminal
-output are stylistic UI, not measured metrics. No invented user numbers, revenue claims
-or client logos are used.
+output are stylistic UI, not measured metrics. The auditor generates its own practice
+documents in the browser — no real records are used. No invented user numbers, revenue
+claims or client logos are used.

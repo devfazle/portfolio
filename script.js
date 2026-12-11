@@ -83,7 +83,7 @@
   var nav = $('#site-nav');
   var progress = $('#progress');
   var navLinks = $$('.nav-links a');
-  var sectionIds = ['work', 'experience', 'stack', 'about', 'contact'];
+  var sectionIds = ['work', 'experience', 'stack', 'about', 'play', 'contact'];
   var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
   var scrollQueued = false;
 
